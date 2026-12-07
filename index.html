@@ -31,7 +31,7 @@
             <li><a href="#result">各モデルのベンチマーク結果</a></li>
             <li><a href="#considering-model">実装検討モデルについて</a></li>
             <li><a href="#word">用語</a></li>
-            <li><a href="#reference">引用</a></li>
+            <li><a href="#reference">参考文献</a></li>
         </ul>
     </nav>
 
@@ -39,11 +39,11 @@
 
         <p class="eyebrow">BENCHMARK RESULT</p>
         <h1>各モデルのベンチマークテスト結果</h1>
-        <p> 本検証は <code>Apple Macbook Pro</code> , <code>Apple iPhone 17</code> , <code>Samsung Galaxy Tab S9 FE</code> ,
+        <p> 本検証は <code>Apple MacBook Pro</code> , <code>Apple iPhone 17</code> , <code>Samsung Galaxy Tab S9 FE</code> ,
             <code>Blackview WAVE 9C</code> の４デバイスを用いて各モデルを検証した。
             <br> 検証に用いたモデルは <code>Gemma-4-E2B-it</code> , <code>Whisper-small</code> ,
             <code>Sherpa-onnx-streaming-zipformer-ar_en_id_ja_ru_th_vi_zh-2025-02-10</code> ,
-            <code>Gemma-3-E2B-it</code> , <code>qwen3-asr-0.6b</code> の５モデルである。</br>
+            <code>qwen3-asr-0.6b</code>の4モデルである。
         </p>
         <nav class="toc" aria-label="目次">
             <strong>目次</strong>
@@ -54,44 +54,44 @@
                 <li><a href="#result">各モデルのベンチマーク結果</a></li>
                 <li><a href="#considering-model">実装検討モデルについて</a></li>
                 <li><a href="#word">用語</a></li>
-                <li><a href="#reference">引用</a></li>
+                <li><a href="#reference">参考文献</a></li>
             </ol>
         </nav>
 
         <section id="device">
             <h2>1. 各検証端末の詳細</h2>
             <div>
-                <strong>Apple Macbook Pro</strong>
+                <strong>Apple MacBook Pro<sup><a href="#ref-1" aria-label="文献1">[1]</a></sup></strong>
                 <ul>
                     <li>Chip : Apple M5</li>
-                    <li>CPU : 10 core (4 performance cores and 6 efficiency cores)</li>
+                    <li>CPU : 10 core (4 super cores and 6 efficiency cores)</li>
                     <li>GPU : 10 core</li>
                     <li>Unified Memory (RAM) : 24GB</li>
                     <li>SSD : 1TB</li>
                 </ul>
-                <strong>Apple iPhone 17</strong>
+                <strong>Apple iPhone 17<sup><a href="#ref-2" aria-label="文献2">[2]</a></sup></strong>
                 <ul>
                     <li>Chip : A19 chip</li>
                     <li>CPU : 6 core (2 performance and 4 efficiency cores)</li>
                     <li>GPU : 5 core</li>
-                    <li>RAM : 8GB</li>
-                    <li>SSD : 256GB</li>
+                    <li>RAM : 8GB（検証端末）</li>
+                    <li>ストレージ : 256GB</li>
                 </ul>
-                <strong>Samsung Galaxy Tab S9 FE</strong>
+                <strong>Samsung Galaxy Tab S9 FE<sup><a href="#ref-3" aria-label="文献3">[3]</a></sup></strong>
                 <ul>
                     <li>Chip : Samsung Exynos 1380</li>
-                    <li>CPU : 8 core</li>
-                    <li>GPU : 5 core</li>
+                    <li>CPU : 8 core<sup><a href="#ref-4" aria-label="文献4">[4]</a></sup></li>
+                    <li>GPU : 5 core<sup><a href="#ref-4" aria-label="文献4">[4]</a></sup></li>
                     <li>RAM : 6GB</li>
-                    <li>SSD : 128GB</li>
+                    <li>ストレージ : 128GB</li>
                 </ul>
-                <strong>Blackview WAVE 9C</strong>
+                <strong>Blackview WAVE 9C<sup><a href="#ref-5" aria-label="文献5">[5]</a></sup></strong>
                 <ul>
                     <li>Chip : Unisoc Tiger T603</li>
                     <li>CPU : 8 core</li>
-                    <li>GPU : 1 core</li>
+                    <li>GPUコア数：メーカーの公開仕様では未確認<sup><a href="#ref-5" aria-label="文献5">[5]</a></sup></li>
                     <li>RAM : 4GB</li>
-                    <li>SSD : 64GB</li>
+                    <li>ストレージ : 64GB</li>
                 </ul>
             </div>
         </section>
@@ -105,18 +105,17 @@
                             <summary>モデル概要・開発組織</summary>
                             <div class="toggle-content">
                                 <strong>開発組織</strong>
-                                <p>Google DeepMind / Google</p>
+                                <p>Google DeepMind / Google<sup><a href="#ref-7" aria-label="文献7">[7]</a></sup></p>
                                 <strong>アーキテクチャ</strong>
-                                <p>音声エンコーダ＋LLMデコーダ</p>
-                                <p>※ モデル自体に音声の聞き取り機（音声エンコーダ）が内蔵されており、<br>　 LLMを通してSpeach To Text (STT) することができるモデル
-                                </p>
+                                <p>音声エンコーダ＋LLMデコーダ<sup><a href="#ref-7" aria-label="文献7">[7]</a></sup></p>
+                                <p>音声エンコーダが音声を特徴量に変換し、言語モデルが指示に沿って文字起こしを生成する。<sup><a href="#ref-6" aria-label="文献6">[6]</a> <a href="#ref-7" aria-label="文献7">[7]</a></sup></p>
                             </div>
                         </details>
                         <details class="toggle-plain">
                             <summary>モデルサイズ</summary>
                             <div class="toggle-content">
                                 <strong>採用モデルファイル</strong>
-                                <p>gemma-4-E2B-it.literlm</p>
+                                <p>gemma-4-E2B-it.litertlm（CPU版）／gemma-4-E2B-it-gpu.litertlm（GPU版）<sup><a href="#ref-10" aria-label="文献10">[10]</a> <a href="#ref-30" aria-label="文献30">[30]</a></sup></p>
                                 <strong>RAM使用量（実測値最大）</strong>
                                 <p>PC (MacBook Pro M5) : 1.885GB</p>
                                 <p>Galaxy Tab S9 FE : 1.712GB</p>
@@ -127,36 +126,32 @@
                         <details class="toggle-plain">
                             <summary>対応言語</summary>
                             <div class="toggle-content">
-                                <p>対応言語 : 多言語対応（主要言語（日、英、タイ、韓、中、独、仏、西、伊、葡、露、阿、<br>印（ヒンディー語）、尼（インドネシア語）+ 他21言語対応）</p>
-                                <p>※ 35言語以上に対応（事前学習は140言語以上）35言語&140言語の言語についての記述は、<br>一部のみ公式から確認可能で全ては確認できず。</p>
+                                <p>Gemma 4全体の多言語対応は35言語以上、事前学習は140言語以上。<sup><a href="#ref-7" aria-label="文献7">[7]</a></sup></p>
+                                <p>E2Bは複数言語の音声認識に対応する。公式モデルカードは文字起こしの対応言語総数を明示していない。<sup><a href="#ref-6" aria-label="文献6">[6]</a> <a href="#ref-7" aria-label="文献7">[7]</a></sup></p>
                             </div>
                         </details>
                         <details class="toggle-plain">
                             <summary>チューニング可否</summary>
                             <div class="toggle-content">
-                                <p>Prompt Engineering : ✅<br>
-                                    LoRA（パラメータ調整可能） : ✅<br>
-                                    QLoRA　（省メモリで学習）: ✅<br>
-                                    Fine Tuning : ✅<br>
-                                </p>
+                                <p>元モデルはプロンプトによる文字起こし指示と音声データでの追加学習に対応する。<sup><a href="#ref-6" aria-label="文献6">[6]</a> <a href="#ref-9" aria-label="文献9">[9]</a></sup> 公式のE2B音声学習例はLoRAを使い、4ビット量子化を使う場合は別手順を案内している。<sup><a href="#ref-8" aria-label="文献8">[8]</a></sup></p>
                             </div>
                         </details>
                         <details class="toggle-plain">
                             <summary>法的要件・ライセンス</summary>
                             <div class="toggle-content">
                                 <ul>
-                                    <li>重みライセンス : Apache-2.0</li>
+                                    <li>重みライセンス : Apache-2.0<sup><a href="#ref-7" aria-label="文献7">[7]</a></sup></li>
                                     <li>商用利用 : ✅</li>
                                     <li>特許条項 : ✅</li>
                                     <li>防衛条項 : ✅</li>
-                                    <li>LICENSE、著作権表示、該当するNOTICEを保持し、変更したファイルには変更を明記する。</li>
+                                    <li>LICENSE、著作権表示、該当するNOTICEを保持し、変更したファイルには変更を明記する。<sup><a href="#ref-28" aria-label="文献28">[28]</a></sup></li>
                                 </ul>
                             </div>
                         </details>
                         <details class="toggle-plain">
                             <summary>技術仕様</summary>
                             <div class="toggle-content">
-                                <p>推論方式 : 一括出力 & 擬似ストリーミング</p>
+                                <p>今回の検証はLiteRT-LMで音声区間ごとに一括認識した。</p>
                             </div>
                         </details>
                     </div>
@@ -168,16 +163,16 @@
                             <summary>モデル概要・開発組織</summary>
                             <div class="toggle-content">
                                 <strong>開発組織</strong>
-                                <p>Alibaba Cloud (Alibaba Group) / Next-gen Kaldi (Sherpa-ONNX)</p>
+                                <p>元モデルの開発はAlibaba CloudのQwenチーム。<sup><a href="#ref-13" aria-label="文献13">[13]</a></sup>端末ではsherpa-onnxの変換版を使用した。</p>
                                 <strong>アーキテクチャ</strong>
-                                <p>音声認識(ASR)専用モデル</p>
+                                <p>音声フロントエンドとエンコーダで特徴を抽出し、デコーダで文字列を生成するASRモデル。<sup><a href="#ref-12" aria-label="文献12">[12]</a> <a href="#ref-14" aria-label="文献14">[14]</a></sup></p>
                             </div>
                         </details>
                         <details class="toggle-plain">
                             <summary>モデルサイズ</summary>
                             <div class="toggle-content">
                                 <strong>採用モデルファイル</strong>
-                                <p>sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25</p>
+                                <p>sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25<sup><a href="#ref-14" aria-label="文献14">[14]</a></sup></p>
                                 <strong>RAM使用量（実測値最大）</strong>
                                 <p>PC (MacBook Pro M5) : 1.444GB</p>
                                 <p>Galaxy Tab S9 FE : 2.303GB</p>
@@ -190,36 +185,32 @@
                             <div class="toggle-content">
                                 <p>対応言語 :
                                     多言語対応（日、英、中、広東、アラビア、独、仏、西、葡、インドネシア、伊、韓、露、タイ、越、トルコ、ヒンディー、マレー、蘭、スウェーデン、デンマーク、フィンランド、ポーランド、チェコ、フィリピン、ペルシャ、ギリシャ、ハンガリー、マケドニア、ルーマニア
-                                    + 中国語方言22種
-                                </p>
+                                    + 中国語方言22種）
+                                <sup><a href="#ref-12" aria-label="文献12">[12]</a></sup></p>
                             </div>
                         </details>
                         <details class="toggle-plain">
                             <summary>チューニング可否</summary>
                             <div class="toggle-content">
-                                <p>Prompt Engineering : ✅<br>
-                                    LoRA（パラメータ調整可能） : ✅<br>
-                                    QLoRA　（省メモリで学習）: ✖️<br>
-                                    Fine Tuning : ✅<br>
-                                </p>
+                                <p>元モデルでは語彙・文脈のヒントを入力できる。<sup><a href="#ref-13" aria-label="文献13">[13]</a></sup> 音声と正解テキストを使う教師あり追加学習の公式手順がある。LoRA・QLoRAそれぞれの対応可否は、この手順からは確定できない。<sup><a href="#ref-11" aria-label="文献11">[11]</a></sup></p>
                             </div>
                         </details>
                         <details class="toggle-plain">
                             <summary>法的要件・ライセンス</summary>
                             <div class="toggle-content">
                                 <ul>
-                                    <li>重みライセンス : Apache-2.0</li>
+                                    <li>重みライセンス : Apache-2.0<sup><a href="#ref-12" aria-label="文献12">[12]</a></sup></li>
                                     <li>商用利用 : ✅</li>
                                     <li>特許条項 : ✅</li>
                                     <li>防衛条項 : ✅</li>
-                                    <li>LICENSE、著作権表示、該当するNOTICEを保持し、変更したファイルには変更を明記する。</li>
+                                    <li>LICENSE、著作権表示、該当するNOTICEを保持し、変更したファイルには変更を明記する。<sup><a href="#ref-28" aria-label="文献28">[28]</a></sup></li>
                                 </ul>
                             </div>
                         </details>
                         <details class="toggle-plain">
                             <summary>技術仕様</summary>
                             <div class="toggle-content">
-                                <p>推論方式 : 一括出力 & ネイティブストリーミング</p>
+                                <p>今回の端末実装はOfflineRecognizerによる一括認識。 元モデルは一括・ストリーミングの両方式に対応する。<sup><a href="#ref-12" aria-label="文献12">[12]</a></sup> 採用したINT8版の公開マイク例では、VAD（音声区間検出）を併用して疑似ストリーミングを行う。<sup><a href="#ref-14" aria-label="文献14">[14]</a></sup></p>
                             </div>
                         </details>
 
@@ -232,16 +223,16 @@
                             <summary>モデル概要・開発組織</summary>
                             <div class="toggle-content">
                                 <strong>開発組織</strong>
-                                <p>PengChengStarling（元モデル）、k2-fsa（sherpa-onnx）</p>
+                                <p>PengChengStarling（元モデル）、k2-fsa（sherpa-onnx）<sup><a href="#ref-17" aria-label="文献17">[17]</a> <a href="#ref-15" aria-label="文献15">[15]</a></sup></p>
                                 <strong>アーキテクチャ</strong>
-                                <p>Zipformerエンコーダ</p>
+                                <p>Zipformerエンコーダ<sup><a href="#ref-16" aria-label="文献16">[16]</a> <a href="#ref-18" aria-label="文献18">[18]</a></sup></p>
                             </div>
                         </details>
                         <details class="toggle-plain">
                             <summary>モデルサイズ</summary>
                             <div class="toggle-content">
                                 <strong>採用モデルファイル</strong>
-                                <p>sherpa-onnx-streaming-zipformer-ar_en_id_ja_ru_th_vi_zh-2025-02-10</p>
+                                <p>sherpa-onnx-streaming-zipformer-ar_en_id_ja_ru_th_vi_zh-2025-02-10<sup><a href="#ref-18" aria-label="文献18">[18]</a></sup></p>
                                 <strong>RAM使用量（実測値最大）</strong>
                                 <p>PC（MacBook Pro M5） : 492MB</p>
                                 <p>Galaxy Tab S9 FE : 535MB</p>
@@ -250,52 +241,113 @@
                             </div>
                         </details>
                         <details class="toggle-plain">
+                            <summary>対応言語</summary>
+                            <div class="toggle-content">
+                                <p>対応言語 : 多言語対応（日、英、タイ、中、アラビア、インドネシア、露、ベトナム）
+                                <sup><a href="#ref-17" aria-label="文献17">[17]</a></sup></p>
+                            </div>
+                        </details>
+                        <details class="toggle-plain">
                             <summary>チューニング可否</summary>
                             <div class="toggle-content">
-                                <p>Prompt Engineering : ✖️<br>
-                                    LoRA（パラメータ調整可能） : ✖️<br>
-                                    QLoRA（省メモリで学習）: ✖️<br>
-                                    Fine Tuning : ✅
-                                </p>
+                                <p>元モデルには追加学習の公開手順がある。<sup><a href="#ref-17" aria-label="文献17">[17]</a> <a href="#ref-19" aria-label="文献19">[19]</a></sup>自然言語による指示、LoRA、QLoRAについては、本検証で使用した構成での対応を確認できていない。</p>
                             </div>
                         </details>
                         <details class="toggle-plain">
                             <summary>法的要件・ライセンス</summary>
                             <div class="toggle-content">
                                 <ul>
-                                    <li>重みライセンス : Apache-2.0</li>
-                                    <li>商用利用 : ✅</li>
+                                    <li>元モデルの重みライセンス : Apache-2.0<sup><a href="#ref-17" aria-label="文献17">[17]</a></sup></li>
+                                    <li>商用利用 : ✅<sup><a href="#ref-28" aria-label="文献28">[28]</a></sup></li>
                                     <li>特許条項 : ✅</li>
                                     <li>防衛条項 : ✅</li>
-                                    <li>LISENCE、著作権表示、該当するNOTICEを保持し、変更したファイルには変更を明記する。</li>
+                                    <li>LICENSE、著作権表示、該当するNOTICEを保持し、変更したファイルには変更を明記する。<sup><a href="#ref-28" aria-label="文献28">[28]</a></sup></li>
                                 </ul>
                             </div>
                         </details>
                         <details class="toggle-plain">
                             <summary>技術仕様</summary>
                             <div class="toggle-content">
-                                <p>推論方式 : ネイティブストリーミング & 擬似一括出力</p>
+                                <p>今回の検証はネイティブストリーミング（音声チャンクを逐次入力）。</p>
                             </div>
                         </details>
                     </div>
                 </details>
-
+                <details class="toggle-card">
+                    <summary>Whisper-small</summary>
+                    <div class="toggle-content">
+                        <details class="toggle-plain">
+                            <summary>モデル概要・開発組織</summary>
+                            <div class="toggle-content">
+                                <strong>開発組織</strong>
+                                <p>OpenAI<sup><a href="#ref-22" aria-label="文献22">[22]</a></sup></p>
+                                <strong>アーキテクチャ</strong>
+                                <p>Transformerエンコーダ＋デコーダ<sup><a href="#ref-21" aria-label="文献21">[21]</a></sup></p>
+                            </div>
+                        </details>
+                        <details class="toggle-plain">
+                            <summary>モデルサイズ</summary>
+                            <div class="toggle-content">
+                                <strong>採用モデルファイル</strong>
+                                <p>ggml-small-q5_1.bin<sup><a href="#ref-24" aria-label="文献24">[24]</a> <a href="#ref-25" aria-label="文献25">[25]</a></sup></p>
+                                <strong>RAM使用量（実測値最大）</strong>
+                                <p>PC（MacBook Pro M5）　:　577MB<br>
+                                    Galaxy Tab S9 FE　:　618MB<br>
+                                    Blackview WAVE 9C　:　556MB<br>
+                                    iPhone 17　:　531MB<br>
+                                </p>
+                            </div>
+                        </details>
+                        <details class="toggle-plain">
+                            <summary>対応言語</summary>
+                            <div class="toggle-content">
+                                <p>対応言語 :
+                                    多言語対応（日、英、アフリカーンス語、アムハラ語、阿（アラビア語）、アッサム語、アゼルバイジャン語、バシキール語、ベラルーシ語、ブルガリア語、ベンガル語、チベット語、ブルトン語、ボスニア語、カタロニア語、チェコ語、ウェールズ語、デンマーク語、独、ギリシャ語、西、エストニア語、バスク語、ペルシア語、フィンランド語、フェロー語、仏、ガリシア語、グジャラート語、ハワイ語、ハウサ語、ヒンディー語、クロアチア語、ハイチ・クレオール語、ハンガリー語、アルメニア語、インドネシア語、アイスランド語、伊、ヘブライ語、ジャワ語、ジョージア語、カザフ語、クメール語、カンナダ語、韓、ラテン語、ルクセンブルク語、リンガラ語、ラオ語、リトアニア語、ラトビア語、マダガスカル語、マオリ語、マケドニア語、マラヤーラム語、モンゴル語、マラーティー語、マレー語、マルタ語、ミャンマー語、ネパール語、蘭、ノルウェー語(ニーノシュク)、ノルウェー語、オック語、パンジャブ語、ポーランド語、パシュトゥー語、葡、ルーマニア語、露、サンスクリット語、シンド語、シンハラ語、スロバキア語、スロベニア語、ショナ語、ソマリ語、アルバニア語、セルビア語、スンダ語、スウェーデン語、スワヒリ語、タミル語、テルグ語、タジク語、タイ語、トルクメン語、タガログ語、トルコ語、タタール語、ウクライナ語、ウルドゥー語、ウズベク語、越（ベトナム）、イディッシュ語、ヨルバ語、中）
+                                <sup><a href="#ref-23" aria-label="文献23">[23]</a></sup></p>
+                            </div>
+                        </details>
+                        <details class="toggle-plain">
+                            <summary>チューニング可否</summary>
+                            <div class="toggle-content">
+                                <p>初期プロンプトで語彙や文脈のヒントを指定できる。<sup><a href="#ref-22" aria-label="文献22">[22]</a> <a href="#ref-24" aria-label="文献24">[24]</a></sup> 元のWhisper-small重みには追加学習・LoRA・4ビットQLoRAを適用した報告がある。<sup><a href="#ref-20" aria-label="文献20">[20]</a> <a href="#ref-31" aria-label="文献31">[31]</a></sup>端末では変換済みのGGMLファイルを推論に使った。</p>
+                            </div>
+                        </details>
+                        <details class="toggle-plain">
+                            <summary>法的要件・ライセンス</summary>
+                            <div class="toggle-content">
+                                <ul>
+                                    <li>重みライセンス : MIT License<sup><a href="#ref-22" aria-label="文献22">[22]</a> <a href="#ref-25" aria-label="文献25">[25]</a></sup></li>
+                                    <li>商用利用 : ✅</li>
+                                    <li>特許条項 : ✖️（明示的な特許許諾条項なし）</li>
+                                    <li>防衛条項 : ✖️（特許訴訟連動の終了条項なし）</li>
+                                    <li>著作権表示と許諾表示（MITライセンス全文）を保持する<sup><a href="#ref-29" aria-label="文献29">[29]</a></sup></li>
+                                </ul>
+                            </div>
+                        </details>
+                        <details class="toggle-plain">
+                            <summary>技術仕様</summary>
+                            <div class="toggle-content">
+                                <p>今回の検証はwhisper.cppで音声区間ごとに一括認識した。</p>
+                            </div>
+                        </details>
+                    </div>
+                </details>
             </div>
         </section>
-        <section id="models">
+        <section id="quick">
             <h2>3. ベンチマーク結果表</h2>
             <div class="table-scroll">
                 <table>
-                    <strong>gemma-4-E2B-it</strong>
-                    <thread>
+                    <caption>gemma-4-E2B-it</caption>
+                    <thead>
                         <tr>
                             <th></th>
-                            <th>MacBookPro</th>
+                            <th>MacBook Pro</th>
                             <th>iPhone 17</th>
                             <th>Galaxy Tab</th>
                             <th>Blackview</th>
                         </tr>
-                    </thread>
+                    </thead>
                     <tbody>
                         <tr>
                             <td>Acceptance（Accept+Partial）</td>
@@ -316,7 +368,7 @@
                     </tbody>
                     <tbody>
                         <tr>
-                            <td>10s Peak RAM</td>
+                            <td>10秒付近のRAM</td>
                             <td>1.610GB</td>
                             <td>1.539GB</td>
                             <td>1.638GB</td>
@@ -325,7 +377,7 @@
                     </tbody>
                     <tbody>
                         <tr>
-                            <td>20s Peak RAM</td>
+                            <td>最長音声のRAM（元表の20s欄）</td>
                             <td>1.885GB</td>
                             <td>1.269GB</td>
                             <td>1.638GB</td>
@@ -334,7 +386,7 @@
                     </tbody>
                     <tbody>
                         <tr>
-                            <td>Max Peak RAM</td>
+                            <td>最大記録RAM</td>
                             <td>1.885GB</td>
                             <td>1.568GB</td>
                             <td>1.712GB</td>
@@ -343,16 +395,16 @@
                     </tbody>
                 </table>
                 <table>
-                    <strong>qwen3-asr-0.6b</strong>
-                    <thread>
+                    <caption>qwen3-asr-0.6b</caption>
+                    <thead>
                         <tr>
                             <th></th>
-                            <th>MacBookPro</th>
+                            <th>MacBook Pro</th>
                             <th>iPhone 17</th>
                             <th>Galaxy Tab</th>
                             <th>Blackview</th>
                         </tr>
-                    </thread>
+                    </thead>
                     <tbody>
                         <tr>
                             <td>Acceptance（Accept+Partial）</td>
@@ -373,7 +425,7 @@
                     </tbody>
                     <tbody>
                         <tr>
-                            <td>10s Peak RAM</td>
+                            <td>10秒付近のRAM</td>
                             <td>1.444GB</td>
                             <td>1.933GB</td>
                             <td>2.303GB</td>
@@ -382,7 +434,7 @@
                     </tbody>
                     <tbody>
                         <tr>
-                            <td>20s Peak RAM</td>
+                            <td>最長音声のRAM（元表の20s欄）</td>
                             <td>1.444GB</td>
                             <td>1.981GB</td>
                             <td>2.303GB</td>
@@ -391,7 +443,7 @@
                     </tbody>
                     <tbody>
                         <tr>
-                            <td>Max Peak RAM</td>
+                            <td>最大記録RAM</td>
                             <td>1.444GB</td>
                             <td>1.995GB</td>
                             <td>2.303GB</td>
@@ -399,6 +451,377 @@
                         </tr>
                     </tbody>
                 </table>
+                <table>
+                    <caption> Sherpa-onnx-streaming-zipformer-ar_en_id_ja_ru_th_vi_zh-2025-02-10 </caption>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>MacBook Pro</th>
+                            <th>iPhone 17</th>
+                            <th>Galaxy Tab</th>
+                            <th>Blackview</th>
+                            </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Acceptance (Accept+Partial)</td>
+                            <td>100%</td>
+                            <td>100%</td>
+                            <td>100%</td>
+                            <td>100%</td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <td>Average RTF</td>
+                            <td>0.076</td>
+                            <td>0.151</td>
+                            <td>0.344</td>
+                            <td>0.927</td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <td>10秒付近のRAM</td>
+                            <td>492MB</td>
+                            <td>445MB</td>
+                            <td>527MB</td>
+                            <td>488MB</td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <td>最長音声のRAM（元表の20s欄）</td>
+                            <td>492MB</td>
+                            <td>未確認（445MBの対象音声を特定できず）</td>
+                            <td>527MB</td>
+                            <td>487MB</td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <td>最大記録RAM</td>
+                            <td>492MB</td>
+                            <td>451MB</td>
+                            <td>535MB</td>
+                            <td>488MB</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table>
+                    <caption>Whisper-small</caption>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>MacBook Pro</th>
+                            <th>iPhone 17</th>
+                            <th>Galaxy Tab</th>
+                            <th>Blackview</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Acceptance（Accept+Partial）</td>
+                            <td>100%</td>
+                            <td>100%</td>
+                            <td>100%</td>
+                            <td>100%</td>
+                        </tr>
+                        <tr>
+                            <td>Average RTF</td>
+                            <td>0.461</td>
+                            <td>0.514</td>
+                            <td>2.828</td>
+                            <td>7.750</td>
+                        </tr>
+                        <tr>
+                            <td>10秒付近のRAM</td>
+                            <td>577MB</td>
+                            <td>522MB</td>
+                            <td>606MB</td>
+                            <td>551MB</td>
+                        </tr>
+                        <tr>
+                            <td>最長音声のRAM（元表の20s欄）</td>
+                            <td>577MB</td>
+                            <td>525MB</td>
+                            <td>602MB</td>
+                            <td>552MB</td>
+                        </tr>
+                        <tr>
+                            <td>最大記録RAM</td>
+                            <td>577MB</td>
+                            <td>531MB</td>
+                            <td>618MB</td>
+                            <td>556MB</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section id="result">
+            <h2>4. 各モデルのベンチマーク結果</h2>
+            <p>4モデルとも、共通の日本語音声160件で評価した。</p>
+        </section>
+        <section id="considering-model">
+            <h2>5.　実装検討モデルについて</h2>
+            <div>
+
+            </div>
+        </section>
+        <section id="word">
+            <h2>6.　用語</h2>
+            <div class="two-columns">
+                <div class="panel">
+                    <h3>Unified Memory（ユニファイドメモリ）</h3>
+                    <p>CPUやGPUが共通のメモリを利用する仕組み。<sup><a href="#ref-32" aria-label="文献32">[32]</a></sup>本検証のM5搭載MacBook Proは24GB構成を使用した。</p>
+                </div>
+                <div class="panel">
+                    <h3>音声エンコーダ＋LLMデコーダ</h3>
+                    <p>音声を特徴量へ変換する「音声エンコーダ」と「大規模言語モデル（LLM）」を直結したマルチモーダル構成（<code>Gemma-4-E2B-it</code>
+                        で採用）。<sup><a href="#ref-6" aria-label="文献6">[6]</a> <a href="#ref-7" aria-label="文献7">[7]</a></sup></p>
+                </div>
+                <div class="panel">
+                    <h3>音声認識（ASR）専用モデル</h3>
+                    <p>音声特徴量の抽出部と、文字起こし用途に特化させた言語モデル型デコーダを組み合わせた構成（<code>qwen3-asr-0.6b</code>
+                        で採用）。<sup><a href="#ref-12" aria-label="文献12">[12]</a> <a href="#ref-14" aria-label="文献14">[14]</a></sup></p>
+                </div>
+                <div class="panel">
+                    <h3>Zipformerエンコーダ（Transducer）</h3>
+                    <p>計算効率を高めた「Zipformerエンコーダ」に予測器・結合器を組み合わせた
+                        RNN-T（Transducer）構成（<code>Sherpa-onnx-streaming-zipformer</code> で採用）。<sup><a href="#ref-16" aria-label="文献16">[16]</a> <a href="#ref-18" aria-label="文献18">[18]</a></sup></p>
+                </div>
+                <div class="panel">
+                    <h3>Transformerエンコーダ＋デコーダ</h3>
+                    <p>30秒単位の音響スペクトログラムをエンコーダで処理し、デコーダが先頭から順に文字を生成する構成（<code>Whisper-small</code>
+                        で採用）。<sup><a href="#ref-21" aria-label="文献21">[21]</a> <a href="#ref-22" aria-label="文献22">[22]</a></sup></p>
+                </div>
+                <div class="panel">
+                    <h3>Prompt Engineering</h3>
+                    <p>モデル自体の重みパラメータは変更せず、入力するプロンプトや専門用語・文脈のヒントを与えることで認識精度や出力形式を調整する手法。<sup><a href="#ref-6" aria-label="文献6">[6]</a> <a href="#ref-13" aria-label="文献13">[13]</a></sup></p>
+                </div>
+                <div class="panel">
+                    <h3>Fine Tuning</h3>
+                    <p>学習済みの重みを出発点に、対象の音声と正解テキストなどでモデルを追加学習する手法。全パラメータを更新する方法と、一部を学習する方法がある。<sup><a href="#ref-11" aria-label="文献11">[11]</a> <a href="#ref-26" aria-label="文献26">[26]</a></sup></p>
+                </div>
+                <div class="panel">
+                    <h3>LoRA（Low-Rank Adaptation）</h3>
+                    <p>元の巨大なモデル重みは固定したまま、少数の小さな追加パラメータ（差分行列）だけを学習する手法。通常の Fine Tuning より大幅に少ない計算資源で効率よく学習できる。<sup><a href="#ref-26" aria-label="文献26">[26]</a></sup></p>
+                </div>
+                <div class="panel">
+                    <h3>QLoRA（Quantized LoRA）</h3>
+                    <p>元のモデルを 4bit 等に量子化（圧縮）してメモリ使用量を抑えた状態で LoRA 学習を行う手法。限られたGPUメモリ環境でも省メモリで追加学習が可能になる。<sup><a href="#ref-27" aria-label="文献27">[27]</a></sup></p>
+                </div>
+                <div class="panel">
+                    <h3>重みライセンス（Apache-2.0 / MIT）</h3>
+                    <p>各モデルの重みに適用される利用条件。Apache-2.0とMITはいずれも商用利用を認める。再配布時の条件はそれぞれの条文に従う。<sup><a href="#ref-28" aria-label="文献28">[28]</a> <a href="#ref-29" aria-label="文献29">[29]</a></sup></p>
+                </div>
+                <div class="panel">
+                    <h3>特許条項</h3>
+                    <p>Apache-2.0第3条は、各貢献者が許諾でき、その貢献単独または作品との組み合わせで必然的に侵害される特許請求項について、利用者に特許ライセンスを付与する。<sup><a href="#ref-28" aria-label="文献28">[28]</a></sup></p>
+                </div>
+                <div class="panel">
+                    <h3>防衛条項</h3>
+                    <p>Apache-2.0第3条では、対象の作品やそれに取り込まれた貢献が特許を侵害すると主張して利用者が所定の訴訟を起こすと、その作品について付与された特許ライセンスが終了する。<sup><a href="#ref-28" aria-label="文献28">[28]</a></sup></p>
+                </div>
+                <div class="panel">
+                    <h3>再配布条件（LICENSE・NOTICE 等）</h3>
+                    <p>Apache-2.0第4条はライセンスの写し、変更箇所を含むファイルへの変更表示、該当する帰属・NOTICE表示などを定める。MITは複製物または重要な部分に著作権表示と許諾表示を含めるよう求める。<sup><a href="#ref-28" aria-label="文献28">[28]</a> <a href="#ref-29" aria-label="文献29">[29]</a></sup></p>
+                </div>
+                <div class="panel">
+                    <h3>一括出力</h3>
+                    <p>発話や録音が完了したまとまった音声区間を一括でモデルに入力し、全体の文脈を踏まえて文字起こし結果をまとめて出力する推論方式。</p>
+                </div>
+                <div class="panel">
+                    <h3>ネイティブストリーミング</h3>
+                    <p>発話中の音声を短い単位（チャンク）で逐次モデルへ入力し、話し終わるのを待たずにリアルタイムで文字を出力・更新していく公式サポートの推論方式。<sup><a href="#ref-17" aria-label="文献17">[17]</a></sup></p>
+                </div>
+                <div class="panel">
+                    <h3>Acceptance（Accept + Partial）</h3>
+                    <p>モバイル検証アプリは正規化後の文字誤り率（CER）から自動判定する。15%以下はAccept、15%超40%以下はPartial、40%超はReject。空の出力や所定のエラー出力もRejectとして扱う。</p>
+                    <p>本検証では、日本語音声160件のうちGrade AとGrade Pに該当する件数を合計し、160で割って受容率を求めた。</p>
+                </div>
+                <div class="panel">
+                    <h3>Average RTF（Real-Time Factor）</h3>
+                    <p>「認識処理にかかった時間 ÷ 音声データの長さ」で表される処理速度指標（小さいほど高速）。<code>1.0</code>
+                        未満なら、その音声の長さより短い時間で処理を完了している。表のAverage RTFは、モバイル検証アプリでは各サンプルのRTFの算術平均。</p>
+                    <p>例えば、1分（60秒）の音声を30秒で処理できた場合は RTF <code>0.5</code>（実時間の2倍速）、逆に2分（120秒）かかった場合は RTF <code>2.0</code>
+                        となる。</p>
+                </div>
+                <div class="panel">
+                    <h3>10秒付近のRAM / 最長音声のRAM（元表の20s欄）</h3>
+                    <p>モバイル検証アプリでは、推論終了後にサンプルごとのRAM使用量を読み取る。10秒欄には音声長が10秒に最も近い1件（SAMPLE_133、10.00秒）、元表の20s欄には最長の1件（SAMPLE_160、14.64秒）の記録値を掲載する。Macの欄は元集計の対応値で、測定タイミングは未確認。
+                    </p>
+                </div>
+                <div class="panel">
+                    <h3>最大記録RAM</h3>
+                    <p>モバイル検証アプリでは、各サンプルの推論終了後に読み取ったRAM使用量のうち最大の記録値。推論の途中で生じる瞬間的なピークは測定対象外。</p>
+                </div>
+            </div>
+        </section>
+        <section id="reference">
+            <h2>7.　参考文献</h2>
+            <div class="reference-list">
+                <div class="reference-item" id="ref-1">
+                    <div class="reference-num">[1]</div>
+                    <div class="reference-title">Apple, MacBook Pro (14-inch, M5) — Tech Specs</div>
+                    <div class="reference-url"><a href="https://support.apple.com/en-us/125405" target="_blank" rel="noopener noreferrer">https://support.apple.com/en-us/125405</a></div>
+                </div>
+                <div class="reference-item" id="ref-2">
+                    <div class="reference-num">[2]</div>
+                    <div class="reference-title">Apple Inc. (2025) 「iPhone 17 - 仕様（A19チップおよびハードウェア仕様）」</div>
+                    <div class="reference-url"><a href="https://www.apple.com/jp/iphone-17/specs/" target="_blank" rel="noopener noreferrer">https://www.apple.com/jp/iphone-17/specs/</a></div>
+                </div>
+                <div class="reference-item" id="ref-3">
+                    <div class="reference-num">[3]</div>
+                    <div class="reference-title">Samsung Japan（2023）Galaxy Tab S9 FE 国内発売資料「製品仕様」</div>
+                    <div class="reference-url"><a href="https://images.samsung.com/is/content/samsung/assets/jp/explore/news/galaxy-tab-s9-fe/NewsRelease_galaxy-tab-s9-fe_231012_v1.pdf#page=4" target="_blank" rel="noopener noreferrer">https://images.samsung.com/is/content/samsung/assets/jp/explore/news/galaxy-tab-s9-fe/NewsRelease_galaxy-tab-s9-fe_231012_v1.pdf#page=4</a></div>
+                </div>
+                <div class="reference-item" id="ref-4">
+                    <div class="reference-num">[4]</div>
+                    <div class="reference-title">Samsung Semiconductor (2023) 「Exynos 1380 | Mobile Processor Specifications」</div>
+                    <div class="reference-url"><a href="https://semiconductor.samsung.com/processor/mobile-processor/exynos-1380/" target="_blank" rel="noopener noreferrer">https://semiconductor.samsung.com/processor/mobile-processor/exynos-1380/</a></div>
+                </div>
+                <div class="reference-item" id="ref-5">
+                    <div class="reference-num">[5]</div>
+                    <div class="reference-title">Blackview (2025) 「Blackview WAVE 9C - Official Specifications」</div>
+                    <div class="reference-url"><a href="https://support.blackview.hk/product/wave9c" target="_blank" rel="noopener noreferrer">https://support.blackview.hk/product/wave9c</a></div>
+                </div>
+                <div class="reference-item" id="ref-6">
+                    <div class="reference-num">[6]</div>
+                    <div class="reference-title">Google, Audio understanding with Gemma 4</div>
+                    <div class="reference-url"><a href="https://gemma.ai/get-started/capabilities/audio/" target="_blank" rel="noopener noreferrer">https://gemma.ai/get-started/capabilities/audio/</a></div>
+                </div>
+                <div class="reference-item" id="ref-7">
+                    <div class="reference-num">[7]</div>
+                    <div class="reference-title">Google DeepMind (2026) 「Gemma 4 Model Card」</div>
+                    <div class="reference-url"><a href="https://gemma.ai/models/gemma-4/model-card/" target="_blank" rel="noopener noreferrer">https://gemma.ai/models/gemma-4/model-card/</a></div>
+                </div>
+                <div class="reference-item" id="ref-8">
+                    <div class="reference-num">[8]</div>
+                    <div class="reference-title">Google, Audio fine-tuning with Gemma 4</div>
+                    <div class="reference-url"><a href="https://gemma.ai/tuning/audio-qlora/" target="_blank" rel="noopener noreferrer">https://gemma.ai/tuning/audio-qlora/</a></div>
+                </div>
+                <div class="reference-item" id="ref-9">
+                    <div class="reference-num">[9]</div>
+                    <div class="reference-title">Google (2026) 「google/gemma-4-E2B-it — Hugging Face Model Repository」</div>
+                    <div class="reference-url"><a href="https://huggingface.co/google/gemma-4-E2B-it" target="_blank" rel="noopener noreferrer">https://huggingface.co/google/gemma-4-E2B-it</a></div>
+                </div>
+                <div class="reference-item" id="ref-10">
+                    <div class="reference-num">[10]</div>
+                    <div class="reference-title">Google AI Edge (2026) 「LiteRT-LM: On-Device Large Language Model Inference Framework」</div>
+                    <div class="reference-url"><a href="https://github.com/google-ai-edge/LiteRT-LM" target="_blank" rel="noopener noreferrer">https://github.com/google-ai-edge/LiteRT-LM</a></div>
+                </div>
+                <div class="reference-item" id="ref-11">
+                    <div class="reference-num">[11]</div>
+                    <div class="reference-title">Qwen team, Qwen3-ASR fine-tuning guide</div>
+                    <div class="reference-url"><a href="https://github.com/QwenLM/Qwen3-ASR/blob/main/finetuning/README.md" target="_blank" rel="noopener noreferrer">https://github.com/QwenLM/Qwen3-ASR/blob/main/finetuning/README.md</a></div>
+                </div>
+                <div class="reference-item" id="ref-12">
+                    <div class="reference-num">[12]</div>
+                    <div class="reference-title">Qwen Team, Alibaba Cloud (2026) 「Qwen/Qwen3-ASR-0.6B — Hugging Face Model Repository」</div>
+                    <div class="reference-url"><a href="https://huggingface.co/Qwen/Qwen3-ASR-0.6B" target="_blank" rel="noopener noreferrer">https://huggingface.co/Qwen/Qwen3-ASR-0.6B</a></div>
+                </div>
+                <div class="reference-item" id="ref-13">
+                    <div class="reference-num">[13]</div>
+                    <div class="reference-title">Qwen Team, Alibaba Cloud (2026) 「QwenLM/Qwen3-ASR — Official GitHub Repository」</div>
+                    <div class="reference-url"><a href="https://github.com/QwenLM/Qwen3-ASR" target="_blank" rel="noopener noreferrer">https://github.com/QwenLM/Qwen3-ASR</a></div>
+                </div>
+                <div class="reference-item" id="ref-14">
+                    <div class="reference-num">[14]</div>
+                    <div class="reference-title">k2-fsa, Qwen3-ASR pretrained models — INT8版とVAD付きマイク認識例</div>
+                    <div class="reference-url"><a href="https://k2-fsa.github.io/sherpa/onnx/qwen3-asr/pretrained.html" target="_blank" rel="noopener noreferrer">https://k2-fsa.github.io/sherpa/onnx/qwen3-asr/pretrained.html</a></div>
+                </div>
+                <div class="reference-item" id="ref-15">
+                    <div class="reference-num">[15]</div>
+                    <div class="reference-title">Next-gen Kaldi / k2-fsa 「sherpa-onnx: On-device Speech-to-Text, Text-to-Speech, and Speaker Diarization」</div>
+                    <div class="reference-url"><a href="https://github.com/k2-fsa/sherpa-onnx" target="_blank" rel="noopener noreferrer">https://github.com/k2-fsa/sherpa-onnx</a></div>
+                </div>
+                <div class="reference-item" id="ref-16">
+                    <div class="reference-num">[16]</div>
+                    <div class="reference-title">Yao, Z. et al. (2024). Zipformer: A faster and better encoder for automatic speech recognition. ICLR 2024.</div>
+                    <div class="reference-url"><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/c1bb0e3b062f0a443f2cc8a4ec4bb30d-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">https://proceedings.iclr.cc/paper_files/paper/2024/hash/c1bb0e3b062f0a443f2cc8a4ec4bb30d-Abstract-Conference.html</a></div>
+                </div>
+                <div class="reference-item" id="ref-17">
+                    <div class="reference-num">[17]</div>
+                    <div class="reference-title">Peng Cheng Laboratory / PengChengStarling 「PengChengStarling Multilingual ASR Model Repository」</div>
+                    <div class="reference-url"><a href="https://huggingface.co/stdo/PengChengStarling" target="_blank" rel="noopener noreferrer">https://huggingface.co/stdo/PengChengStarling</a></div>
+                </div>
+                <div class="reference-item" id="ref-18">
+                    <div class="reference-num">[18]</div>
+                    <div class="reference-title">csukuangfj (2025) 「sherpa-onnx-streaming-zipformer-ar_en_id_ja_ru_th_vi_zh-2025-02-10 — Model Repository」</div>
+                    <div class="reference-url"><a href="https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-ar_en_id_ja_ru_th_vi_zh-2025-02-10" target="_blank" rel="noopener noreferrer">https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-ar_en_id_ja_ru_th_vi_zh-2025-02-10</a></div>
+                </div>
+                <div class="reference-item" id="ref-19">
+                    <div class="reference-num">[19]</div>
+                    <div class="reference-title">PCL-Voice, PengChengStarling — 多言語ストリーミングASRの学習・推論手順</div>
+                    <div class="reference-url"><a href="https://github.com/PCL-Voice/PengChengStarling" target="_blank" rel="noopener noreferrer">https://github.com/PCL-Voice/PengChengStarling</a></div>
+                </div>
+                <div class="reference-item" id="ref-20">
+                    <div class="reference-num">[20]</div>
+                    <div class="reference-title">Moore, J., Li, S. &amp; Lauren, P. (2026). Evaluating Tibetan ASR With Segmented Word Error Rate: Beyond Character-Level Metrics. IEEE Access, 14, 101790–101805. DOI 10.1109/ACCESS.2026.3709206.</div>
+                    <div class="reference-url"><a href="https://doi.org/10.1109/ACCESS.2026.3709206" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/ACCESS.2026.3709206</a> · <a href="https://www.researchgate.net/publication/408331969_Evaluating_Tibetan_ASR_With_Segmented_Word_Error_Rate_Beyond_Character-Level_Metrics" target="_blank" rel="noopener noreferrer">掲載版の全文</a></div>
+                </div>
+                <div class="reference-item" id="ref-21">
+                    <div class="reference-num">[21]</div>
+                    <div class="reference-title">Radford, A. et al. (2023). Robust Speech Recognition via Large-Scale Weak Supervision. ICML 2023, PMLR 202, 28492–28518.</div>
+                    <div class="reference-url"><a href="https://proceedings.mlr.press/v202/radford23a.html" target="_blank" rel="noopener noreferrer">https://proceedings.mlr.press/v202/radford23a.html</a></div>
+                </div>
+                <div class="reference-item" id="ref-22">
+                    <div class="reference-num">[22]</div>
+                    <div class="reference-title">OpenAI (2022) 「openai/whisper — Official GitHub Repository」</div>
+                    <div class="reference-url"><a href="https://github.com/openai/whisper" target="_blank" rel="noopener noreferrer">https://github.com/openai/whisper</a></div>
+                </div>
+                <div class="reference-item" id="ref-23">
+                    <div class="reference-num">[23]</div>
+                    <div class="reference-title">OpenAI (2022) 「openai/whisper-small — Hugging Face Model Card」</div>
+                    <div class="reference-url"><a href="https://huggingface.co/openai/whisper-small" target="_blank" rel="noopener noreferrer">https://huggingface.co/openai/whisper-small</a></div>
+                </div>
+                <div class="reference-item" id="ref-24">
+                    <div class="reference-num">[24]</div>
+                    <div class="reference-title">Gerganov, G. / ggml-org 「whisper.cpp: Port of OpenAI's Whisper model in C/C++」</div>
+                    <div class="reference-url"><a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener noreferrer">https://github.com/ggml-org/whisper.cpp</a></div>
+                </div>
+                <div class="reference-item" id="ref-25">
+                    <div class="reference-num">[25]</div>
+                    <div class="reference-title">Gerganov, G. 「ggerganov/whisper.cpp — GGML Quantized Models（ggml-small-q5_1.bin）」</div>
+                    <div class="reference-url"><a href="https://huggingface.co/ggerganov/whisper.cpp" target="_blank" rel="noopener noreferrer">https://huggingface.co/ggerganov/whisper.cpp</a></div>
+                </div>
+                <div class="reference-item" id="ref-26">
+                    <div class="reference-num">[26]</div>
+                    <div class="reference-title">Hu, E. J. et al. (2022). LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022.</div>
+                    <div class="reference-url"><a href="https://iclr.cc/virtual/2022/poster/6319" target="_blank" rel="noopener noreferrer">https://iclr.cc/virtual/2022/poster/6319</a></div>
+                </div>
+                <div class="reference-item" id="ref-27">
+                    <div class="reference-num">[27]</div>
+                    <div class="reference-title">Dettmers, T. et al. (2023). QLoRA: Efficient Finetuning of Quantized LLMs. Advances in Neural Information Processing Systems 36.</div>
+                    <div class="reference-url"><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract.html" target="_blank" rel="noopener noreferrer">https://proceedings.neurips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract.html</a></div>
+                </div>
+                <div class="reference-item" id="ref-28">
+                    <div class="reference-num">[28]</div>
+                    <div class="reference-title">The Apache Software Foundation (2004) 「Apache License, Version 2.0」</div>
+                    <div class="reference-url"><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">https://www.apache.org/licenses/LICENSE-2.0</a></div>
+                </div>
+                <div class="reference-item" id="ref-29">
+                    <div class="reference-num">[29]</div>
+                    <div class="reference-title">Open Source Initiative 「The MIT License」</div>
+                    <div class="reference-url"><a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">https://opensource.org/license/mit</a></div>
+                </div>
+                <div class="reference-item" id="ref-30">
+                    <div class="reference-num">[30]</div>
+                    <div class="reference-title">LiteRT Community, Gemma 4 E2B IT — 配布ファイル一覧（CPU・GPU向け）</div>
+                    <div class="reference-url"><a href="https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/tree/main" target="_blank" rel="noopener noreferrer">https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/tree/main</a></div>
+                </div>
+                <div class="reference-item" id="ref-31">
+                    <div class="reference-num">[31]</div>
+                    <div class="reference-title">Moore et al., Whisper Small — Tibetan ASR（4ビットQLoRAの学習設定・配布重み）</div>
+                    <div class="reference-url"><a href="https://huggingface.co/billingsmoore/tibetan-asr-nict-tib1-whisper-small-lora-4bit/blob/main/README.md" target="_blank" rel="noopener noreferrer">https://huggingface.co/billingsmoore/tibetan-asr-nict-tib1-whisper-small-lora-4bit/blob/main/README.md</a></div>
+                </div>
+                <div class="reference-item" id="ref-32">
+                    <div class="reference-num">[32]</div>
+                    <div class="reference-title">Apple（WWDC20）Explore the new system architecture of Apple silicon Macs</div>
+                    <div class="reference-url"><a href="https://developer.apple.com/videos/play/wwdc2020/10686/" target="_blank" rel="noopener noreferrer">https://developer.apple.com/videos/play/wwdc2020/10686/</a></div>
+                </div>
             </div>
         </section>
 
